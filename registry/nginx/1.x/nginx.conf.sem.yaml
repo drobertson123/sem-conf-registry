@@ -1,0 +1,48 @@
+# registry: sem-conf-registry
+# tool: nginx 1.x
+# source: community
+# generated-by: claude-opus-4-7
+# reviewed: 2026-05-27
+
+schemaVersion: 1
+target: nginx.conf
+
+fields:
+  - name: worker_processes
+    type: string
+    intent: Number of worker processes. Set to "auto" to match CPU core count. Only increase manually when profiling shows a single worker is CPU-bound.
+    constraints:
+      pattern: "^(auto|[0-9]+)$"
+
+  - name: worker_connections
+    type: number
+    intent: Maximum simultaneous connections per worker. Total capacity equals worker_processes times worker_connections. 1024 is a safe default; raise with OS ulimit adjustments.
+    constraints:
+      min: 128
+      max: 65535
+
+  - name: keepalive_timeout
+    type: number
+    intent: Seconds a keep-alive connection stays open waiting for additional requests. 65s balances connection reuse against file descriptor consumption.
+    constraints:
+      min: 0
+      max: 3600
+
+  - name: client_max_body_size
+    type: string
+    intent: Maximum allowed request body size. Block uploads larger than this with 413. Set to 0 for unlimited. Must accommodate your largest file upload or API payload.
+    constraints:
+      pattern: "^[0-9]+(k|m|g)?$"
+
+  - name: ssl_protocols
+    type: string
+    intent: Allowed TLS protocol versions. "TLSv1.2 TLSv1.3" is the current secure baseline; remove TLSv1.2 only when all clients support TLSv1.3.
+
+  - name: ssl_certificate
+    type: string
+    intent: Path to the PEM-encoded TLS certificate or certificate chain. Must be readable by the nginx worker user.
+
+  - name: ssl_certificate_key
+    type: string
+    intent: Path to the PEM-encoded private key for the TLS certificate. Protect with 600 permissions; nginx reads it at startup only.
+    sensitive: true

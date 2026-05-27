@@ -1,0 +1,53 @@
+# registry: sem-conf-registry
+# tool: redis 7.x
+# source: community
+# generated-by: claude-opus-4-7
+# reviewed: 2026-05-27
+
+schemaVersion: 1
+target: redis.conf
+
+fields:
+  - name: maxmemory
+    type: string
+    intent: Hard cap on memory Redis may allocate before the configured eviction policy fires. Set to 60-75% of available RAM to leave headroom for OS and overhead.
+    constraints:
+      pattern: "^[0-9]+(mb|gb|kb|b|%)$"
+
+  - name: maxmemory-policy
+    type: string
+    intent: Eviction strategy when maxmemory is reached. Use allkeys-lru for general caches; volatile-lru when only TTL-bearing keys should be evicted.
+    constraints:
+      enum: [noeviction, allkeys-lru, volatile-lru, allkeys-random, volatile-random, volatile-ttl, allkeys-lfu, volatile-lfu]
+
+  - name: bind
+    type: string
+    intent: Network interface(s) Redis listens on. Set to 127.0.0.1 for single-host deployments; use a private IP for cluster members. Never bind to 0.0.0.0 in production.
+
+  - name: requirepass
+    type: string
+    intent: Password clients must AUTH with before executing commands. Use a long random string (32+ chars). Required whenever Redis is network-accessible.
+    sensitive: true
+
+  - name: save
+    type: string
+    intent: RDB persistence schedule expressed as "seconds changes" pairs. Empty string disables RDB. Typical production value is "900 1 300 10 60 10000".
+
+  - name: appendonly
+    type: string
+    intent: Enable AOF persistence for stronger durability. Set to "yes" when data loss is unacceptable; incurs write-amplification overhead.
+    constraints:
+      enum: [yes, no]
+
+  - name: hz
+    type: number
+    intent: Background task frequency in Hz. Controls expiry scanning, lazy freeing, and statistics updates. Keep at 10 unless latency profiling shows benefit from higher values.
+    constraints:
+      min: 1
+      max: 500
+
+  - name: timeout
+    type: number
+    intent: Seconds of inactivity before an idle client connection is closed. 0 disables. Set to 300 for long-lived services; lower for connection-pool heavy workloads.
+    constraints:
+      min: 0

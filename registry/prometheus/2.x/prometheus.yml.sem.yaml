@@ -1,0 +1,35 @@
+# registry: sem-conf-registry
+# tool: prometheus 2.x
+# source: community
+# generated-by: claude-opus-4-7
+# reviewed: 2026-05-27
+
+schemaVersion: 1
+target: prometheus.yml
+
+fields:
+  - name: global.scrape_interval
+    type: string
+    intent: Default interval at which Prometheus scrapes targets. 15s is the standard; shorter intervals increase storage and CPU load proportionally.
+    constraints:
+      pattern: "^[0-9]+(ms|s|m|h)$"
+
+  - name: global.evaluation_interval
+    type: string
+    intent: How often Prometheus evaluates alerting and recording rules. Should match or be a multiple of scrape_interval to avoid missed evaluations.
+    constraints:
+      pattern: "^[0-9]+(ms|s|m|h)$"
+
+  - name: global.scrape_timeout
+    type: string
+    intent: Maximum duration for a single scrape. Must be shorter than scrape_interval. 10s is a safe default for HTTP /metrics endpoints.
+    constraints:
+      pattern: "^[0-9]+(ms|s|m|h)$"
+
+  - name: alerting.alertmanagers
+    type: string
+    intent: List of Alertmanager instances Prometheus sends firing alerts to. Must match the Alertmanager configured listen address.
+
+  - name: rule_files
+    type: string
+    intent: Glob patterns or file paths for alerting and recording rule files. Rules are hot-reloaded via SIGHUP or the /-/reload endpoint.

@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "name": "redis",
+      "versions": ["7.x"],
+      "filename": "redis.conf.sem.yaml",
+      "description": "Redis in-memory data store"
+    },
+    {
+      "name": "nginx",
+      "versions": ["1.x"],
+      "filename": "nginx.conf.sem.yaml",
+      "description": "nginx HTTP server and reverse proxy"
+    },
+    {
+      "name": "prometheus",
+      "versions": ["2.x"],
+      "filename": "prometheus.yml.sem.yaml",
+      "description": "Prometheus monitoring and alerting system"
+    }
+  ]
+}
